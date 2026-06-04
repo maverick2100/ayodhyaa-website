@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600;700&family=Cinzel:wght@400..900&family=Noto+Serif+Devanagari:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Color Palette - Ultra Premium Dark Theme */
+  --color-bg-base: #040711;         /* Deep obsidian blue */
+  --color-bg-surface: #0a0f20;      /* Midnight blue surface */
+  --color-bg-card: rgba(13, 20, 38, 0.55); /* Translucent premium card */
+  --color-bg-card-hover: rgba(22, 32, 59, 0.7);
+  
+  --primary-orange: #F97316;        /* Devotional Saffron */
+  --secondary-orange: #EA580C;
+  --primary-gold: #E2B659;          /* Refined Gold */
+  --accent-gold: #FCD34D;           /* Glowing warm gold */
+  --primary-navy: #0B1329;
+  --veg-green: #10B981;             /* Emerald green for purity */
+  
+  --bg-white: #FFFFFF;
+  --bg-light: #F8FAFC;
+  --bg-cream: #FDFBF7;
+  
+  /* Text colors */
+  --text-light: #F8FAFC;            /* Crisp silver-white */
+  --text-muted: #94A3B8;            /* Soft slate-grey */
+  --text-dark: #0F172A;             /* Dark slate for light cards */
+  --text-gold: #E2B659;
+  
+  /* Fonts */
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  --font-accent: "Cinzel", serif;
+  --font-devanagari: "Noto Serif Devanagari", serif;
+
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: var(--text-light);
+  background-color: var(--color-bg-base);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light Theme Variables & Overrides */
+.light-theme {
+  --color-bg-base: #FAF6ED;         /* Royal warm cream ivory base */
+  --color-bg-surface: #EFEAD8;      /* Cream sand surface */
+  --color-bg-card: rgba(255, 255, 255, 0.75); /* Highly polished white glass */
+  --color-bg-card-hover: rgba(255, 255, 255, 0.9);
+  
+  --text-light: #1E293B;            /* Deep slate blue/black for text */
+  --text-muted: #57534E;            /* Warm charcoal for secondary text */
+  --text-dark: #FAF6ED;             /* Ivory cream for inverted cards */
+  --primary-gold: #B45309;          /* Rich amber-gold for readability */
+  --accent-gold: #D97706;
+  
+  color-scheme: light;
+  color: var(--text-light);
+  background-color: var(--color-bg-base);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-base);
+  transition: background-color 0.5s ease;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--color-bg-base);
+  color: var(--text-light);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.03em;
+  text-transform: none;
+  font-weight: 700;
+  color: var(--text-light);
+  transition: color 0.5s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-sans);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+ul {
+  list-style: none;
+}
+
+section {
+  padding: 120px 80px;
+  position: relative;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 80px 24px;
+  }
+}
+
+/* Glassmorphism Classes */
+.glass {
+  background: rgba(10, 15, 32, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 182, 89, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(13, 20, 38, 0.7) 0%, rgba(8, 12, 24, 0.8) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 182, 89, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.light-theme .glass {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(180, 83, 9, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(180, 83, 9, 0.08);
+}
+
+.light-theme .glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(245, 240, 225, 0.9) 100%);
+  border: 1px solid rgba(180, 83, 9, 0.2);
+  box-shadow: 0 20px 50px rgba(180, 83, 9, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-base);
+  transition: background-color 0.5s ease;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(226, 182, 89, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 182, 89, 0.5);
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  background: rgba(180, 83, 9, 0.25);
+}
+
+.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 83, 9, 0.5);
+}
